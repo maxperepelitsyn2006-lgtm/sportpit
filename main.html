@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+        content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+    <title>Sport PIT · Натуральное спортивное питание</title>
+    <link rel="shortcut icon" href="img/fav.png" type="image/x-icon">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: #ffffff;
+            color: #1e1e1e;
+            line-height: 1.5;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        :root {
+            --deep-green: #2b4b3a;
+            --soft-green: #e9f3ee;
+            --accent-gold: #c49a2c;
+            --text-dark: #1a1a1a;
+            --text-soft: #4a4a4a;
+            --border-light: #e6e6e6;
+            --white-pure: #ffffff;
+            --shadow-sm: 0 6px 18px rgba(0, 0, 0, 0.03);
+            --shadow-card: 0 12px 28px rgba(0, 0, 0, 0.04);
+            --bg-blue: #eaf2fb;
+
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .logo-img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        button {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.7s cubic-bezier(0.15, 0.85, 0.3, 1.1), transform 0.7s cubic-bezier(0.15, 0.85, 0.3, 1.1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .header {
+            background: white;
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            backdrop-filter: blur(12px);
+            background: rgba(255, 255, 255, 0.92);
+        }
+
+        .header .container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding-top: 14px;
+            padding-bottom: 14px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--deep-green);
+            letter-spacing: -0.5px;
+        }
+
+        .logo span {
+            font-weight: 300;
+            color: #2b2b2b;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 500;
+            font-size: 0.95rem;
+            color: #2b2b2b;
+        }
+
+        .nav-links a {
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--deep-green);
+        }
+
+        .cart-icon-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #f5f5f5;
+            padding: 8px 16px;
+            border-radius: 40px;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+
+        .cart-icon-wrapper:hover {
+            background: #eaeaea;
+        }
+
+        #cart-count {
+            background: var(--deep-green);
+            color: white;
+            border-radius: 50%;
+            width: 22px;
+            height: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+
+        .hero {
+            position: relative;
+            padding: 80px 0 70px;
+            overflow: hidden;
+            background-color: #f2f7f4;
+        }
+
+        .hero-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('img/back.jpg');
+            background-size: cover;
+            background-position: center 30%;
+            background-repeat: no-repeat;
+            animation: slowZoom 22s infinite alternate ease-in-out;
+            z-index: 0;
+        }
+
+        @keyframes slowZoom {
+            0% {
+                transform: scale(1);
+            }
+
+            100% {
+                transform: scale(1.06);
+            }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.72);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        .hero-text {
+            flex: 1 1 400px;
+        }
+
+        .hero-text h1 {
+            font-size: 3.2rem;
+            font-weight: 700;
+            line-height: 1.2;
+            color: #1a1a1a;
+        }
+
+        .hero-text .sub {
+            font-size: 1.3rem;
+            margin: 1rem 0 1.5rem;
+            color: #2f3e36;
+        }
+
+        .btn-primary {
+            background: var(--deep-green);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 40px;
+            font-weight: 600;
+            display: inline-block;
+            transition: background 0.25s, transform 0.2s;
+            font-size: 1rem;
+            letter-spacing: 0.3px;
+            box-shadow: 0 4px 12px rgba(43, 75, 58, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: #1e3a2b;
+            transform: translateY(-2px);
+        }
+
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-size: 2.4rem;
+            font-weight: 650;
+            margin-bottom: 2rem;
+            color: #1a1a1a;
+            position: relative;
+        }
+
+        .bg-white {
+            background-color: #ffffff;
+        }
+
+        .bg-blue {
+            background-color: var(--bg-blue);
+        }
+
+        /* Каталог */
+        .catalog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 28px;
+            margin-top: 20px;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 24px;
+            padding: 20px 18px 22px;
+            box-shadow: var(--shadow-card);
+            transition: all 0.25s ease;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #f0f0f0;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            box-shadow: 0 20px 32px rgba(0, 0, 0, 0.06);
+            transform: translateY(-4px);
+            border-color: #d4e0d7;
+        }
+
+        .product-img {
+            background: #f7f9f8;
+            border-radius: 18px;
+            height: 180px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 18px;
+            color: #999;
+            font-size: 0.9rem;
+            background-size: cover;
+            background-position: center;
+        }
+
+        .product-title {
+            font-weight: 650;
+            font-size: 1.2rem;
+            margin-bottom: 6px;
+        }
+
+        .product-price {
+            font-weight: 700;
+            font-size: 1.4rem;
+            color: var(--deep-green);
+            margin: 8px 0 12px;
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: #9b9b9b;
+            font-size: 0.9rem;
+            margin-left: 8px;
+            font-weight: 500;
+        }
+
+        .btn-cart {
+            background: #1e1e1e;
+            color: white;
+            border-radius: 30px;
+            padding: 10px 16px;
+            font-weight: 600;
+            margin-top: auto;
+            transition: 0.2s;
+            text-align: center;
+        }
+
+        .btn-cart:hover {
+            background: var(--deep-green);
+        }
+
+        .details-panel {
+            margin-top: 14px;
+            font-size: 0.9rem;
+            color: #3d3d3d;
+            background: #f9fbfa;
+            border-radius: 14px;
+            padding: 12px;
+            display: none;
+            border-left: 3px solid var(--deep-green);
+        }
+
+        .product-card.active .details-panel {
+            display: block;
+            animation: fadeSlide 0.25s ease;
+        }
+
+        @keyframes fadeSlide {
+            0% {
+                opacity: 0.6;
+                transform: translateY(-5px);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2rem;
+        }
+
+        .adv-item {
+            background: #fafdfb;
+            padding: 24px;
+            border-radius: 20px;
+        }
+
+        .testimonials {
+            background: #ffffff;
+            border-radius: 28px;
+            padding: 32px;
+            margin: 20px 0;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 24px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.03);
+        }
+
+        .testimonial-card {
+            background: #f9fbfc;
+            border-radius: 20px;
+            padding: 22px;
+            flex: 1 1 260px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 14px;
+        }
+
+        .testimonial-avatar {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            background-size: cover;
+            background-position: center;
+            background-color: #ddd;
+        }
+
+        .testimonial-text {
+            font-style: italic;
+            color: #333;
+        }
+
+        .testimonial-name {
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        .cart-summary {
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.05);
+            margin: 20px 0;
+        }
+
+        .footer {
+            background: #1a1a1a;
+            color: #ccc;
+            padding: 40px 0;
+            font-size: 0.9rem;
+        }
+
+        .footer a {
+            color: #ddd;
+        }
+
+        .map-container {
+            border-radius: 24px;
+            overflow: hidden;
+            margin: 30px 0;
+            height: 300px;
+            width: 100%;
+        }
+
+        @media (max-width: 640px) {
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.8rem;
+            }
+
+            .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .logo {
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo"><img src="img/logo.png" alt="Sport PIT" class="logo-img" /></div>
+            <div class="nav-links">
+                <a href="#">Главная</a>
+                <a href="#catalog">Продукция</a>
+                <a href="#contacts">Отзывы</a>
+            </div>
+            <div class="cart-icon-wrapper" id="cart-toggle">
+                <span><img src="img/kor.png" style="width: auto; height: 20px;" alt=""></span> <span
+                    id="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-overlay" aria-hidden="true"></div>
+            <div class="container hero-content">
+                <div class="hero-text fade-in">
+                    <h1>Натуральное спортивное питание</h1>
+                    <p class="sub">Получи результат в зале с нашим спортивным питанием за пару недель!</p>
+                    <a href="#catalog" class="btn-primary">Перейти в каталог</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white">
+            <div class="container">
+                <h2 class="section-title fade-in">Ассортимент</h2>
+                <div class="advantages-grid fade-in">
+                    <div><strong>Протеин</strong> – высококачественный белок для идеальных результатов.</div>
+                    <div><strong>Креатин</strong> – топливо для мышц, больше повторений и силы.</div>
+                    <div><strong>Гейнер</strong> – калории и белок, чтобы расти.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog" class="bg-blue">
+            <div class="container">
+                <h2 class="section-title fade-in">Каталог</h2>
+                <div class="catalog-grid" id="products-container"></div>
+            </div>
+        </section>
+
+        <section class="bg-white">
+            <div class="container">
+                <h2 class="section-title fade-in">Почему нас выбирают?</h2>
+                <div class="advantages-grid fade-in">
+                    <div class="adv-item">🇪🇺 <strong>Высокое качество.</strong> Европейское производство, чистый
+                        состав.</div>
+                    <div class="adv-item">💬 <strong>Живая поддержка 24/7.</strong> Реальные люди, быстрые ответы.</div>
+                    <div class="adv-item">💰 <strong>Ты платишь за продукт.</strong> Без накруток за бренд.</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacts" class="bg-blue">
+            <div class="container">
+                <h2 class="section-title fade-in">Отзывы клиентов</h2>
+                <div class="testimonials fade-in" id="testimonials-container"></div>
+            </div>
+        </section>
+
+        <section class="bg-white">
+            <div class="container">
+                <h2 class="section-title fade-in">Ваша корзина</h2>
+                <div id="cart-items" class="cart-summary">Корзина пуста</div>
+                <div style="margin-top: 20px; display: flex; gap: 16px; flex-wrap: wrap; align-items: center;"
+                    class="fade-in">
+                    <span style="font-weight: 700; font-size: 1.4rem;">Итого: <span id="total-price">0</span> ₽</span>
+                    <button id="checkout-btn" class="btn-primary" style="background:#c49a2c;">Оформить заказ</button>
+                </div>
+                <div id="order-form"
+                    style="display: none; margin-top: 28px; background: #f4f8f6; border-radius: 24px; padding: 24px;"
+                    class="fade-in">
+                    <h3>Контактные данные</h3>
+                    <input type="text" id="customer-name" placeholder="Имя"
+                        style="width:100%; padding:12px; margin:8px 0; border-radius:12px; border:1px solid #ccc;"><br>
+                    <input type="email" id="customer-email" placeholder="Email"
+                        style="width:100%; padding:12px; margin:8px 0; border-radius:12px; border:1px solid #ccc;"><br>
+                    <textarea placeholder="Комментарий" rows="3"
+                        style="width:100%; border-radius:12px; border:1px solid #ccc; padding:12px;"></textarea><br>
+                    <button id="submit-order" class="btn-primary">Отправить заказ</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-blue">
+            <div class="container">
+                <h2 class="section-title fade-in">Контакты</h2>
+                <p class="fade-in">8-989-811-40-41 · г. Краснодар</p>
+                <div class="map-container fade-in">
+                    <iframe
+                        src="https://yandex.ru/map-widget/v1/?ll=38.975313%2C45.035470&z=12&pt=38.975313,45.035470,pm2rdl&l=map"
+                        width="100%" height="300" style="border:0;" allowfullscreen loading="lazy"></iframe>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container" style="display: flex; justify-content: space-between; flex-wrap: wrap;">
+            <span>© 2026 Гойда Сайтс Студия</span>
+            <a href="#">Вернуться наверх ↑</a>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+
+            const products = [
+                { id: 1, name: "Яичный + соевый протеин", price: 1230, oldPrice: 1400, img: "img/1.jpg", details: "Смесь изолята соевого и яичного белка. Порция 30 г. 1-2 порции в день." },
+                { id: 2, name: "Яичный протеин", price: 1270, oldPrice: null, img: "img/2.jpg", details: "300 куриных яиц в упаковке. После тренировки." },
+                { id: 3, name: "Многокомпонентный протеин", price: 1230, oldPrice: null, img: "img/3.jpg", details: "Три белка: сывороточный, казеин, яичный. Порция 33 г." },
+                { id: 4, name: "Казеиновый протеин", price: 1450, oldPrice: null, img: "img/4.jpg", details: "80% мицеллярный казеин. Медленное усвоение, перед сном." },
+                { id: 5, name: "Сывороточный протеин", price: 1550, oldPrice: null, img: "img/5.jpg", details: "Быстрый белок, аминокислоты в мышцах через 30-60 мин." },
+                { id: 6, name: "Универсальный протеин", price: 1082, oldPrice: null, img: "img/6.jpg", details: "Многокомпонентная формула. Порция 35 г." },
+                { id: 7, name: "Гейнер", price: 990, oldPrice: null, img: "img/7.jpg", details: "Основа – лактоза. Энергия и масса." },
+                { id: 8, name: "Креатин моногидрат", price: 990, oldPrice: null, img: "img/8.jpg", details: "Помол 200 MESH. 5 г в день." },
+                { id: 9, name: "Соевый протеин", price: 750, oldPrice: null, img: "img/9.jpg", details: "Растительный белок, полный аминопрофиль. Без лактозы." },
+            ];
+
+            const testimonials = [
+                { name: "Артур", text: "Всегда был худым... Начал принимать гейнер... Через месяц плечи шире, руки объёмнее.", avatar: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" },
+                { name: "Андрей", text: "Протеин легко усваивается, без вздутий. Планирую приобретать на постоянной основе.", avatar: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" },
+                { name: "Елена", text: "Не верила, что смогу похудеть! Минус 4 кг за месяц без голода.", avatar: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" }
+            ];
+
+            const cart = new Map();
+
+            const container = document.getElementById('products-container');
+            const testimonialsContainer = document.getElementById('testimonials-container');
+            const cartCountSpan = document.getElementById('cart-count');
+            const cartItemsDiv = document.getElementById('cart-items');
+            const totalPriceSpan = document.getElementById('total-price');
+            const checkoutBtn = document.getElementById('checkout-btn');
+            const orderFormDiv = document.getElementById('order-form');
+            const submitOrderBtn = document.getElementById('submit-order');
+
+            function renderProducts() {
+                container.innerHTML = products.map(p => {
+                    const oldPriceHtml = p.oldPrice ? `<span class="old-price">${p.oldPrice}₽</span>` : '';
+                    const imgStyle = p.img ? `background-image: url('${p.img}');` : '';
+                    return `
+            <div class="product-card fade-in" data-id="${p.id}">
+              <div class="product-img" style="${imgStyle}">${p.img ? '' : '📦'}</div>
+              <div class="product-title">${p.name}</div>
+              <div class="product-price">${p.price}₽ ${oldPriceHtml}</div>
+              <button class="btn-cart add-to-cart-btn">В корзину</button>
+              <div class="details-panel">
+                <strong>Состав/применение:</strong><br>${p.details}
+              </div>
+            </div>
+          `;
+                }).join('');
+
+                container.querySelectorAll('.product-card').forEach(card => {
+                    card.addEventListener('click', function (e) {
+                        if (e.target.classList.contains('add-to-cart-btn') || e.target.closest('.add-to-cart-btn')) {
+                            e.stopPropagation();
+                            const id = parseInt(card.dataset.id);
+                            addToCart(id);
+                            return;
+                        }
+                        card.classList.toggle('active');
+                    });
+                });
+            }
+
+            function renderTestimonials() {
+                testimonialsContainer.innerHTML = testimonials.map(t => `
+          <div class="testimonial-card fade-in">
+            <div class="testimonial-avatar" style="background-image: url('${t.avatar}');"></div>
+            <div class="testimonial-text">«${t.text}»</div>
+            <div class="testimonial-name">— ${t.name}</div>
+          </div>
+        `).join('');
+            }
+
+            function addToCart(productId) {
+                const product = products.find(p => p.id === productId);
+                if (!product) return;
+                if (cart.has(productId)) {
+                    cart.get(productId).quantity += 1;
+                } else {
+                    cart.set(productId, { product, quantity: 1 });
+                }
+                updateCartUI();
+                cartCountSpan.style.transform = 'scale(1.25)';
+                setTimeout(() => { cartCountSpan.style.transform = 'scale(1)'; }, 180);
+            }
+
+            function updateCartUI() {
+                let total = 0;
+                let count = 0;
+                let html = '';
+                if (cart.size === 0) {
+                    html = 'Корзина пуста';
+                    cartCountSpan.textContent = '0';
+                } else {
+                    for (let [id, item] of cart.entries()) {
+                        total += item.product.price * item.quantity;
+                        count += item.quantity;
+                        html += `<div style="display:flex; justify-content:space-between; margin:6px 0;">${item.product.name} x${item.quantity} <span>${item.product.price * item.quantity}₽</span></div>`;
+                    }
+                    cartCountSpan.textContent = count;
+                }
+                cartItemsDiv.innerHTML = html;
+                totalPriceSpan.textContent = total;
+            }
+
+            checkoutBtn.addEventListener('click', () => {
+                if (cart.size === 0) {
+                    alert('Добавьте товары в корзину');
+                    return;
+                }
+                orderFormDiv.style.display = 'block';
+                orderFormDiv.scrollIntoView({ behavior: 'smooth' });
+            });
+
+            submitOrderBtn.addEventListener('click', () => {
+                const name = document.getElementById('customer-name').value.trim();
+                const email = document.getElementById('customer-email').value.trim();
+                if (!name || !email) {
+                    alert('Пожалуйста, заполните имя и email');
+                    return;
+                }
+                alert(`Спасибо, ${name}! Ваш заказ на сумму ${totalPriceSpan.textContent} ₽ принят. Мы свяжемся с вами.`);
+                cart.clear();
+                updateCartUI();
+                orderFormDiv.style.display = 'none';
+                document.getElementById('customer-name').value = '';
+                document.getElementById('customer-email').value = '';
+            });
+
+            document.getElementById('cart-toggle').addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector('#cart-items').scrollIntoView({ behavior: 'smooth' });
+            });
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.15, rootMargin: "0px 0px -30px 0px" });
+
+            function observeFadeElements() {
+                document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+            }
+
+            // Инициализация
+            renderProducts();
+            renderTestimonials();
+            updateCartUI();
+            observeFadeElements();
+
+            // После динамической отрисовки переподключаем observer
+            const mutationObserver = new MutationObserver(() => {
+                observeFadeElements();
+            });
+            mutationObserver.observe(document.body, { childList: true, subtree: true });
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === "#") return;
+                    const target = document.querySelector(href);
+                    if (target) {
+                        e.preventDefault();
+                        target.scrollIntoView({ behavior: 'smooth' });
+                    }
+                });
+            });
+        })();
+    </script>
+</body>
+
+</html>
